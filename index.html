@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueMed Strategic Audit Proposal - IT Geeks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00A3E0;
+            --secondary: #1e293b;
+            --accent: #10b981;
+            --accent2: #f59e0b;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: #0a0f1e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            margin: 0;
+            padding: 50px 0;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+
+        /* Slide Number Badge */
+        .slide-num {
+            position: absolute;
+            top: 22px;
+            right: 60px;
+            font-size: 12px;
+            color: #94a3b8;
+            font-family: 'Poppins';
+            letter-spacing: 1px;
+        }
+
+        /* Generic Slide Elements */
+        .header {
+            padding: 22px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        .logo { font-family: 'Poppins'; font-weight: 700; color: var(--primary); font-size: 20px; }
+        .logo span { color: #94a3b8; font-weight: 300; font-size: 14px; margin-left: 6px; }
+        
+        .content {
+            flex: 1;
+            padding: 32px 80px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .footer {
+            padding: 16px 60px;
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #f1f5f9;
+            flex-shrink: 0;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-family: 'Poppins'; color: var(--text-dark); margin: 0; }
+        .title-large { font-size: 52px; line-height: 1.1; margin-bottom: 18px; font-weight: 800; }
+        .title-slide { font-size: 32px; margin-bottom: 24px; font-weight: 700; }
+        .subtitle { 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-weight: 700; 
+            font-size: 11px; 
+            margin-bottom: 8px; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .subtitle::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+        }
+        p { color: var(--text-main); line-height: 1.6; margin: 0; font-size: 15px; }
+        
+        /* Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        
+        /* Cards */
+        .card { background: var(--bg-light); border: 1px solid var(--border); padding: 24px; border-radius: 10px; }
+        .card h4 { font-size: 15px; margin-bottom: 10px; color: var(--text-dark); }
+        .card p { font-size: 14px; }
+        .card-accent { border-left: 4px solid var(--primary); }
+        .card-warning { border-left: 4px solid var(--accent2); background: #fffbeb; border-color: #fde68a; }
+        .card-success { border-left: 4px solid var(--accent); background: #f0fdf4; border-color: #bbf7d0; }
+
+        .stat-num { font-size: 42px; font-weight: 800; color: var(--primary); font-family: 'Poppins'; line-height: 1; }
+        .stat-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* Lists */
+        .check-list { list-style: none; padding: 0; margin: 0; }
+        .check-list li { position: relative; padding-left: 30px; margin-bottom: 12px; font-size: 15px; color: var(--text-main); }
+        .check-list li::before { content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; color: var(--accent); font-size: 15px; }
+
+        .num-list { list-style: none; padding: 0; margin: 0; counter-reset: item; }
+        .num-list li { counter-increment: item; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 15px; color: var(--text-main); }
+        .num-list li::before { content: counter(item); position: absolute; left: 0; top: -2px; background: var(--primary); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-family: 'Poppins'; }
+
+        /* Cover Slides */
+        .cover { 
+            background: linear-gradient(135deg, #0a0f1e 0%, #0f1f40 50%, #0d2a4a 100%); 
+            color: white; 
+            justify-content: center; 
+            padding: 80px 100px;
+            position: relative;
+        }
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(0,163,224,0.12) 0%, transparent 60%);
+        }
+        .cover h1, .cover p { color: white; position: relative; z-index: 2; }
+        .cover .accent-text { color: var(--primary); }
+        .cover-grid {
+            position: absolute;
+            top: 0; right: 0; bottom: 0;
+            width: 400px;
+            background: linear-gradient(135deg, rgba(0,163,224,0.05) 0%, rgba(0,163,224,0.15) 100%);
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* Dark Section Slides */
+        .dark-slide {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+        .dark-slide .content, .dark-slide h2, .dark-slide h3, .dark-slide h4, .dark-slide p { color: white; }
+        .dark-slide .card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); }
+        .dark-slide .card h4 { color: white; }
+        .dark-slide .card p { color: rgba(255,255,255,0.75); }
+        .dark-slide .check-list li { color: rgba(255,255,255,0.85); }
+        .dark-slide .footer { border-color: rgba(255,255,255,0.1); }
+        .dark-slide .footer span { color: rgba(255,255,255,0.4); }
+        .dark-slide .header { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); }
+
+        /* Tags */
+        .tag { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'Poppins'; text-transform: uppercase; letter-spacing: 1px; }
+        .tag-blue { background: #dbeafe; color: #1d4ed8; }
+        .tag-green { background: #dcfce7; color: #15803d; }
+        .tag-amber { background: #fef3c7; color: #b45309; }
+        .tag-red { background: #fee2e2; color: #dc2626; }
+
+        /* Tables */
+        .table-custom { width: 100%; border-collapse: collapse; }
+        .table-custom th { background: var(--secondary); color: white; padding: 12px 16px; text-align: left; font-family: 'Poppins'; font-size: 13px; font-weight: 600; }
+        .table-custom td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-main); vertical-align: top; }
+        .table-custom tr:last-child td { border-bottom: none; }
+        .table-custom tr:nth-child(even) td { background: var(--bg-light); }
+
+        /* Phase Timeline */
+        .phase-flow { display: flex; gap: 0; margin-top: 10px; }
+        .phase-item { flex: 1; background: var(--bg-light); border: 1px solid var(--border); padding: 18px 16px; position: relative; }
+        .phase-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 8px solid transparent;
+            border-left: 14px solid var(--primary);
+            z-index: 10;
+        }
+        .phase-item:not(:last-child) { border-right: none; }
+        .phase-week { color: var(--primary); font-family: 'Poppins'; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+        .phase-title { font-family: 'Poppins'; font-weight: 700; font-size: 15px; color: var(--text-dark); margin: 4px 0; }
+
+        /* Quote block */
+        .quote-block { 
+            background: #f0f9ff; 
+            border-left: 5px solid var(--primary); 
+            padding: 20px 24px; 
+            border-radius: 0 8px 8px 0; 
+            font-style: italic; 
+            color: #334155;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Funnel Visual */
+        .funnel-stage {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .funnel-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+        /* Accent bar at top of slide */
+        .accent-bar { height: 4px; background: linear-gradient(90deg, var(--primary), #0077b6); width: 100%; flex-shrink: 0; }
+
+        /* Priority Badge */
+        .priority { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; font-family: 'Poppins'; }
+        .p1 { background: #fee2e2; color: #dc2626; }
+        .p2 { background: #fef3c7; color: #b45309; }
+        .p3 { background: #dcfce7; color: #15803d; }
+
+        /* Icon circles */
+        .icon-circle { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0; }
+        .ic-blue { background: #dbeafe; color: var(--primary); }
+        .ic-green { background: #dcfce7; color: var(--accent); }
+        .ic-amber { background: #fef3c7; color: #b45309; }
+        .ic-red { background: #fee2e2; color: #ef4444; }
+
+        /* Slide label in header */
+        .slide-label { font-size: 12px; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; font-family: 'Lato'; }
+
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+    <div class="cover-grid"></div>
+    <div style="position:relative;z-index:2;">
+        <div class="subtitle" style="color:rgba(0,163,224,0.9);">Strategic Audit Proposal · January 2026</div>
+        <h1 class="title-large" style="max-width:720px; margin-top:16px;">
+            Shopify App Audit &amp; <br>Full-Funnel Growth Blueprint<br>
+            <span class="accent-text">for TrueMed</span>
+        </h1>
+        <p style="font-size:18px; max-width:680px; margin-bottom: 40px; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.7;">
+            A product-first strategic engagement to maximize HSA/FSA payment discoverability, merchant penetration rate, and Shopify ecosystem performance — delivered by IT Geeks, Shopify Platinum Partner.
+        </p>
+        <div style="display: flex; align-items: center; gap: 40px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 28px;">
+            <div>
+                <div style="font-family:'Poppins'; font-weight:700; font-size:20px; color:white;">IT Geeks</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase;">Shopify Platinum Partner · 11 Years · 250+ Experts</div>
+            </div>
+            <div style="width:1px; height:40px; background:rgba(255,255,255,0.15);"></div>
+            <div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase;">Prepared For</div>
+                <div style="font-family:'Poppins'; font-weight:600; font-size:16px; color:white;">Tyler Sustare &amp; Nathan Kapjian-Pitt · TrueMed</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 2: EXECUTIVE INTRODUCTION -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Vision Statement</span></div><div class="slide-label">02 / 22</div></div>
+    <div class="content" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="subtitle">Executive Introduction</div>
+        <h2 class="title-slide">Setting the Strategic Tone</h2>
+        <div class="quote-block" style="font-size:17px; margin-bottom: 24px;">
+            Dear Nathan and Tyler,<br><br>
+            At IT Geeks, we believe that for a category-defining product like TrueMed, your Shopify App should not merely be a "payment step utility" — it must be a full-funnel growth engine. Our engagement vision is to move beyond a traditional code audit and provide a product-first strategic blueprint that maximizes HSA/FSA penetration for your merchant partners.
+        </div>
+        <p style="font-size:15px; color:#475569; line-height:1.8;">
+            Based on our discovery call, we understand TrueMed's core challenge: your platform is already live across hundreds of enterprise merchants, but there is a significant gap between the awareness potential of HSA/FSA savings and the actual discoverability of TrueMed at the critical moment a shopper decides to purchase. We are committed to bridging that gap — turning every eligible merchant storefront into a TrueMed-first discovery experience.
+        </p>
+    </div>
+    <div class="footer"><span>IT Geeks Leadership Team · Matt &amp; Eric</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 3: ABOUT IT-GEEKS -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Company Profile</span></div><div class="slide-label">03 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Who We Are</div>
+        <h2 class="title-slide">About IT Geeks</h2>
+        <div class="grid-2" style="height: calc(100% - 80px);">
+            <div>
+                <p style="margin-bottom:20px;">IT Geeks is a premier global collective of 250+ designers, developers, and Shopify product specialists. We operate across USA, UK, Canada, and India — delivering enterprise-grade e-commerce solutions with 24/7 coverage.</p>
+                <ul class="check-list">
+                    <li><strong>Shopify Platinum Partner:</strong> Top tier in the global ecosystem — 11 years of dedicated Shopify development.</li>
+                    <li><strong>10,000+ Successful Projects:</strong> The only Shopify partner in the ecosystem with this volume of delivery.</li>
+                    <li><strong>App &amp; Theme Developers:</strong> We don't just build stores — we build the tools that power them.</li>
+                    <li><strong>Enterprise Focus:</strong> Our day-to-day includes Fortune 500 and the largest D2C e-commerce companies globally.</li>
+                </ul>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="grid-2" style="gap:16px;">
+                    <div class="card" style="text-align:center; padding: 20px;">
+                        <div class="stat-num">250+</div>
+                        <div class="stat-label">Team Members</div>
+                    </div>
+                    <div class="card" style="text-align:center; padding: 20px;">
+                        <div class="stat-num">11</div>
+                        <div class="stat-label">Years in Shopify</div>
+                    </div>
+                    <div class="card" style="text-align:center; padding: 20px;">
+                        <div class="stat-num">10K+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div class="card" style="text-align:center; padding: 20px;">
+                        <div class="stat-num">4</div>
+                        <div class="stat-label">Countries of Operation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Corporate Overview</span><span>Confidential · IT Geeks 2026</span></div>
+</div>
+
+<!-- SLIDE 4: CREDENTIALS -->
+<div class="slide dark-slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Credentials</span></div><div class="slide-label" style="color:rgba(255,255,255,0.4);">04 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Trusted By Enterprise</div>
+        <h2 class="title-slide" style="color:white;">Industry Recognition &amp; Expertise</h2>
+        <div class="grid-3" style="margin-top: 10px;">
+            <div class="card">
+                <div class="icon-circle ic-blue"><i class="fa-solid fa-star"></i></div>
+                <h4>Clutch Top Rated</h4>
+                <p>Top Rated E-Commerce Developer 2024–25. 5,025+ verified client reviews with a 4.9/5 rating.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-green"><i class="fa-brands fa-shopify"></i></div>
+                <h4>Shopify Platinum</h4>
+                <p>Verified Platinum Tier Status. We are app developers, theme developers, and Shopify ecosystem builders — not just store builders.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-amber"><i class="fa-solid fa-layer-group"></i></div>
+                <h4>Full-Stack Shopify</h4>
+                <p>From checkout functions and payment extensions to UI Extensions, Pixels, Metafields, and App Bridge — we cover the entire Shopify surface area.</p>
+            </div>
+        </div>
+        <div class="card" style="margin-top:18px; background:rgba(0,163,224,0.1); border-color:rgba(0,163,224,0.3);">
+            <p style="color:rgba(255,255,255,0.85); font-size:14px;"><i class="fa-solid fa-circle-info" style="color:var(--primary); margin-right:8px;"></i><strong style="color:white;">Relevant Expertise for TrueMed:</strong> Eric Williams (Head of Product, IT Geeks) has one of the largest public Shopify app portfolios in the ecosystem, specializing in customer integrations, payment flows, and Shopify Plus checkout customizations — exactly the domain where TrueMed operates.</p>
+        </div>
+    </div>
+    <div class="footer"><span>IT Geeks Portfolio</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 5: UNDERSTANDING TRUEMED -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Client Context</span></div><div class="slide-label">05 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Project Context</div>
+        <h2 class="title-slide">Understanding TrueMed</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card card-accent">
+                    <h4><i class="fa-solid fa-heartbeat" style="color:var(--primary); margin-right:8px;"></i>What TrueMed Does</h4>
+                    <p style="font-size:13px;">TrueMed enables shoppers to pay for eligible health &amp; wellness products using HSA/FSA funds — tax-advantaged accounts that require medical eligibility. Integrated directly into Shopify checkout as a payment method, TrueMed functions like Afterpay but exclusively for health-qualifying products. Because HSA/FSA spend is pre-tax, shoppers experience TrueMed as a <strong>perceived discount</strong> — making it a genuine user acquisition driver for merchants at launch.</p>
+                </div>
+                <div class="card card-warning">
+                    <h4><i class="fa-solid fa-triangle-exclamation" style="color:#b45309; margin-right:8px;"></i>The Eligibility Complexity</h4>
+                    <p style="font-size:13px;">Not all products on a given merchant store are HSA/FSA eligible. A gym brand may sell t-shirts (ineligible) alongside weights and supplements (eligible). TrueMed must intelligently show or suppress the payment option depending on cart contents — a layer of logic that makes deployment non-trivial for merchants.</p>
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card">
+                    <h4><i class="fa-solid fa-store" style="color:var(--primary); margin-right:8px;"></i>Merchant Profile &amp; Scale</h4>
+                    <p style="font-size:13px;">TrueMed's current base is <strong>hundreds of established corporate brands</strong> — gyms, health/fitness equipment manufacturers, supplement companies. Likely all or mostly <strong>Shopify Plus</strong> (required for payment customization functions), though not fully confirmed. The app is intentionally private — not App Store listed — due to eligibility complexity and hands-on enterprise onboarding needs.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fa-solid fa-users" style="color:var(--primary); margin-right:8px;"></i>Internal Team &amp; Expertise Gap</h4>
+                    <p style="font-size:13px;">The Shopify app is maintained within a monorepo by the Shopping & Checkout team. Nathan (KP), who is Interim Head of Product, is stretched across payments, APIs, and the app — making external Shopify expertise critical for accelerating improvements without overloading the core team.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Client Discovery · Call dated Jan 30, 2026</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 6: END-TO-END USER FLOW -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Flow Analysis</span></div><div class="slide-label">06 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Current State</div>
+        <h2 class="title-slide">The TrueMed End-User Journey Today</h2>
+        <div class="grid-2" style="gap:30px; height:calc(100% - 80px);">
+            <div>
+                <p style="margin-bottom:14px; font-size:14px; color:#64748b;">Current touchpoints as described by Nathan (KP) — Live merchant example: health &amp; fitness equipment + gym brand</p>
+                <div class="funnel-stage">
+                    <div class="funnel-dot" style="background:#94a3b8;"></div>
+                    <div><strong style="font-size:14px;">Homepage / Collection Page</strong> <span class="tag tag-red" style="margin-left:8px;">No TrueMed Presence</span><br><span style="font-size:13px; color:#64748b;">Discovery gap — shopper has no awareness of HSA/FSA option</span></div>
+                </div>
+                <div class="funnel-stage">
+                    <div class="funnel-dot" style="background:var(--primary);"></div>
+                    <div><strong style="font-size:14px;">Product Detail Page (PDP)</strong> <span class="tag tag-green" style="margin-left:8px;">TrueMed Badged</span><br><span style="font-size:13px; color:#64748b;">TrueMed appears advertised on some PDPs; inconsistent across merchants</span></div>
+                </div>
+                <div class="funnel-stage">
+                    <div class="funnel-dot" style="background:var(--primary);"></div>
+                    <div><strong style="font-size:14px;">Checkout — Payment Selection</strong> <span class="tag tag-green" style="margin-left:8px;">Active</span><br><span style="font-size:13px; color:#64748b;">TrueMed listed as a payment option via payment customization function</span></div>
+                </div>
+                <div class="funnel-stage">
+                    <div class="funnel-dot" style="background:var(--accent2);"></div>
+                    <div><strong style="font-size:14px;">Clinical Intake Form</strong> <span class="tag tag-amber" style="margin-left:8px;">Off-Platform</span><br><span style="font-size:13px; color:#64748b;">User exits Shopify flow to complete health qualification survey</span></div>
+                </div>
+                <div class="funnel-stage">
+                    <div class="funnel-dot" style="background:var(--accent);"></div>
+                    <div><strong style="font-size:14px;">Order Confirmation + Email</strong> <span class="tag tag-green" style="margin-left:8px;">Active</span><br><span style="font-size:13px; color:#64748b;">Survey link / confirmation placed on order status page and confirmation email</span></div>
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card card-accent">
+                    <h4>What's Missing Above the Fold</h4>
+                    <p>Discoverability is effectively zero at Homepage, Collection, and Navigation levels. Shoppers cannot make an informed decision to use HSA/FSA funds until they are already deep in the checkout funnel — far too late for TrueMed to drive behavior change.</p>
+                </div>
+                <div class="card card-warning">
+                    <h4>Inconsistent Badging by Merchant</h4>
+                    <p>Some merchants (e.g. Nike Fitness equivalent) have implemented funnel-level badging but this is not standardized. TrueMed has no prescribed component kit, meaning every merchant deploys differently — undermining discoverability at scale.</p>
+                </div>
+                <div class="card">
+                    <h4>Analytics Coverage Gap</h4>
+                    <p>TrueMed currently tracks PDP opens and payment method selections, but lacks the <strong>denominator</strong> — total site visitors — making it impossible to calculate true conversion rates or build ROI narratives for merchants.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Based on KP's live demo walkthrough · Jan 30 Call</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 6B: CURRENT STATE ASSETS & GAPS TABLE -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Current State Inventory</span></div><div class="slide-label">07 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">What Exists Today</div>
+        <h2 class="title-slide">TrueMed's Current Asset Inventory</h2>
+        <table class="table-custom" style="margin-top:8px; font-size:13px;">
+            <thead>
+                <tr>
+                    <th style="width:35%;">Asset / Capability</th>
+                    <th style="width:15%; text-align:center;">Status</th>
+                    <th>Notes &amp; Audit Relevance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Internal test Shopify store</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-green">Available</span></td>
+                    <td>KP confirmed access. Primary environment for our flow audit without touching production.</td>
+                </tr>
+                <tr>
+                    <td><strong>Live merchant store examples</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-green">Available</span></td>
+                    <td>KP can point to real implementations at varying maturity levels — critical for comparative analysis.</td>
+                </tr>
+                <tr>
+                    <td><strong>PDP interaction tracking</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-green">In Place</span></td>
+                    <td>TrueMed tracks when the PDP TrueMed badge/widget is opened — partial funnel data exists.</td>
+                </tr>
+                <tr>
+                    <td><strong>Payment method selection tracking</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-green">In Place</span></td>
+                    <td>TrueMed tracks when a user selects TrueMed at checkout — but no denominator for rate calculation.</td>
+                </tr>
+                <tr>
+                    <td><strong>Eligibility sync (metadata tags)</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-amber">Just Launched</span></td>
+                    <td>New feature — catalog pull via Shopify API + metadata tagging. Audit will assess maturity and reliability.</td>
+                </tr>
+                <tr>
+                    <td><strong>Full-funnel conversion analytics</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-red">Not In Place</span></td>
+                    <td>No denominator (total visitors). Cannot calculate true conversion rates. <strong>Critical audit gap.</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Heat maps / session recordings</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-red">Not In Place</span></td>
+                    <td>Eric recommended deploying as diagnostic prerequisite. Will be scoped as Phase 1 instrumentation work.</td>
+                </tr>
+                <tr>
+                    <td><strong>UAT / user feedback reports</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-green">Exists</span></td>
+                    <td>Eric requested these be shared pre-audit. Key for anchoring qualitative findings in real merchant feedback.</td>
+                </tr>
+                <tr>
+                    <td><strong>Internal improvement roadmap</strong></td>
+                    <td style="text-align:center;"><span class="tag tag-amber">Exists — Not Shared</span></td>
+                    <td>To be shared post-NDA. Our audit will independently produce findings, then cross-reference against TrueMed's list.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="footer"><span>Asset Inventory — Based on Discovery Call Jan 30, 2026</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 7: STRATEGIC CHALLENGES -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Gap Analysis</span></div><div class="slide-label">08 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Identified Barriers to Growth</div>
+        <h2 class="title-slide">Four Key Strategic Hurdles</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <div class="card" style="display:flex; gap:16px; align-items:flex-start;">
+                <div class="icon-circle ic-red" style="margin:0; flex-shrink:0;"><i class="fa-solid fa-eye-slash"></i></div>
+                <div>
+                    <h4 style="margin-bottom:6px;">1. Visibility Decay After Launch</h4>
+                    <p style="font-size:14px;">Merchants aggressively market TrueMed at launch, then revert to standard promotional cadences. TrueMed is left in the checkout as a "steady state" but loses top-of-funnel presence — directly impacting long-term penetration rates and NRR.</p>
+                </div>
+            </div>
+            <div class="card" style="display:flex; gap:16px; align-items:flex-start;">
+                <div class="icon-circle ic-amber" style="margin:0; flex-shrink:0;"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <div>
+                    <h4 style="margin-bottom:6px;">2. Eligibility Friction &amp; Black Box UX</h4>
+                    <p style="font-size:14px;">The eligibility logic (which products qualify for HSA/FSA) is complex and currently requires manual product list ingestion. A recently launched eligibility sync via metadata tags is improving this, but it is not yet programmatically self-maintaining at scale.</p>
+                </div>
+            </div>
+            <div class="card" style="display:flex; gap:16px; align-items:flex-start;">
+                <div class="icon-circle ic-blue" style="margin:0; flex-shrink:0;"><i class="fa-solid fa-chart-bar"></i></div>
+                <div>
+                    <h4 style="margin-bottom:6px;">3. Analytics Void — Missing Denominator</h4>
+                    <p style="font-size:14px;">Without full-funnel tracking (Total Visitors → PDP Click → Checkout Select → Survey Complete), TrueMed cannot quantify conversion rates, identify drop-off stages, or provide merchants with performance reports that build trust and retention.</p>
+                </div>
+            </div>
+            <div class="card" style="display:flex; gap:16px; align-items:flex-start;">
+                <div class="icon-circle ic-green" style="margin:0; flex-shrink:0;"><i class="fa-solid fa-gears"></i></div>
+                <div>
+                    <h4 style="margin-bottom:6px;">4. Manual Implementation Bottleneck</h4>
+                    <p style="font-size:14px;">Each merchant integration requires a dedicated TrueMed Sales Engineer to orchestrate onboarding, product eligibility mapping, and catalog sync. This high-touch model does not scale as TrueMed expands its merchant base beyond current hundreds of storefronts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Based on discovery call · Jan 30, 2026</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 8: NORTH STAR OBJECTIVES -->
+<div class="slide dark-slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Objectives</span></div><div class="slide-label" style="color:rgba(255,255,255,0.4);">09 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">The North Star</div>
+        <h2 class="title-slide" style="color:white;">Business Priority Stack &amp; Strategic Objectives</h2>
+        <p style="color:rgba(255,255,255,0.65); margin-bottom: 20px; font-size:13px;">TrueMed explicitly stack-ranked their priorities in our discovery session. Our audit is structured to deliver value in this exact order — not a code performance review, but prescriptive marching orders aligned to business impact.</p>
+        <div class="grid-3">
+            <div class="card" style="text-align:center; padding:22px 18px; position:relative;">
+                <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--primary); color:white; font-family:'Poppins'; font-weight:800; font-size:11px; padding:4px 14px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">Priority 1</div>
+                <div class="icon-circle ic-blue" style="margin: 12px auto 14px;"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div style="font-family:'Poppins'; font-weight:800; font-size:20px; color:var(--primary); margin-bottom:8px;">End-User Conversion</div>
+                <p style="color:rgba(255,255,255,0.75); font-size:12px;">Drive higher discoverability and penetration rate of TrueMed as a payment option. Every shopper on an eligible store should encounter TrueMed well before reaching the payment step — and complete the flow with minimum friction.</p>
+            </div>
+            <div class="card" style="text-align:center; padding:22px 18px; position:relative;">
+                <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:white; font-family:'Poppins'; font-weight:800; font-size:11px; padding:4px 14px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">Priority 2</div>
+                <div class="icon-circle ic-green" style="margin: 12px auto 14px;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <div style="font-family:'Poppins'; font-weight:800; font-size:20px; color:var(--accent); margin-bottom:8px;">Merchant Retention (NRR)</div>
+                <p style="color:rgba(255,255,255,0.75); font-size:12px;">Make TrueMed indispensable enough that merchants stay. Self-serve marketing tooling, merchant-facing dashboards, and automated eligibility sync reduce the "visibility decay" that follows the initial launch marketing push.</p>
+            </div>
+            <div class="card" style="text-align:center; padding:22px 18px; position:relative; border: 1px dashed rgba(255,255,255,0.2);">
+                <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#475569; color:white; font-family:'Poppins'; font-weight:800; font-size:11px; padding:4px 14px; border-radius:20px; letter-spacing:1px; text-transform:uppercase;">Priority 3</div>
+                <div class="icon-circle ic-amber" style="margin: 12px auto 14px;"><i class="fa-solid fa-gears"></i></div>
+                <div style="font-family:'Poppins'; font-weight:800; font-size:20px; color:var(--accent2); margin-bottom:8px;">Implementation Ease</div>
+                <p style="color:rgba(255,255,255,0.65); font-size:12px;">Reduce Sales Engineer manual steps and onboarding friction. Lower priority today — TrueMed has a dedicated SE team and high-touch enterprise model. Becomes critical as TrueMed scales toward self-serve or lower-value merchant tiers.</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Strategic Objectives — Priority Stack Confirmed by Tyler &amp; KP, Jan 30</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 9: AUDIT SCOPE TABLE OF CONTENTS -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Audit Structure</span></div><div class="slide-label">10 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">What We Will Audit</div>
+        <h2 class="title-slide">Strategic Audit — Four Pillars</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card card-accent" style="padding:18px 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h4 style="font-size:15px;">Pillar 1: End-User Journey &amp; Funnel</h4>
+                        <span class="priority p1">P1</span>
+                    </div>
+                    <p style="font-size:13px;">Homepage → Collection → PDP → Checkout → Intake Form → Post-Purchase. Full flow audit covering awareness, conversion, and drop-off analysis.</p>
+                </div>
+                <div class="card card-accent" style="padding:18px 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h4 style="font-size:15px;">Pillar 2: Merchant Experience &amp; Tooling</h4>
+                        <span class="priority p1">P1</span>
+                    </div>
+                    <p style="font-size:13px;">Onboarding flow, eligibility sync automation, self-serve marketing asset kits, and merchant dashboard reporting. Goal: reduce implementation friction and improve NRR.</p>
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card" style="padding:18px 20px; border-left:4px solid var(--accent);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h4 style="font-size:15px;">Pillar 3: Technical &amp; Ecosystem Architecture</h4>
+                        <span class="priority p2">P2</span>
+                    </div>
+                    <p style="font-size:13px;">Shopify Plus standards alignment, checkout extension scalability, UI Extension utilization, Shopify Pixels, App Bridge integration, and monorepo API security strategy.</p>
+                </div>
+                <div class="card" style="padding:18px 20px; border-left:4px solid var(--accent);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h4 style="font-size:15px;">Pillar 4: Data, Analytics &amp; Attribution</h4>
+                        <span class="priority p2">P2</span>
+                    </div>
+                    <p style="font-size:13px;">Architecting full-funnel instrumentation: total traffic denominator, Shopify Pixel / checkout scripts, heat maps, attribution modeling, and UAT-based improvement tracking.</p>
+                </div>
+                <div class="card card-warning" style="padding:18px 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h4 style="font-size:15px;">Pillar 5: Implementation &amp; Onboarding (Scoped)</h4>
+                        <span class="priority p3">P3</span>
+                    </div>
+                    <p style="font-size:13px;">Reduction of Sales Engineer manual steps, automation recommendations for merchant catalog sync, and a path toward lighter-touch onboarding for future lower-value merchant tiers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Scope aligned with KP &amp; Tyler in Discovery Call</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 10: PILLAR 1 — END USER JOURNEY -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Pillar 1 · End-User Journey</span></div><div class="slide-label">11 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Audit Scope — Pillar 1</div>
+        <h2 class="title-slide">End-User Journey: Pre-Purchase &amp; Checkout</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card">
+                    <h4><i class="fa-solid fa-layer-group" style="color:var(--primary); margin-right:8px;"></i>Top-of-Funnel Badging Strategy</h4>
+                    <p style="font-size:13px;">Audit and prescribe standardized TrueMed badge placements for Homepage, Navigation, and Collection pages. Current state: inconsistent across merchants (some have Nike Fitness-style badging, many do not). Deliverable: a Badging Component Spec that any merchant can implement.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fa-solid fa-file-invoice-dollar" style="color:var(--primary); margin-right:8px;"></i>PDP Educational Components</h4>
+                    <p style="font-size:13px;">Review existing PDP TrueMed placement for design, copy, and eligibility callouts. Recommend dynamic eligibility-aware components that show or suppress TrueMed messaging automatically based on product metadata tags.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fa-solid fa-credit-card" style="color:var(--primary); margin-right:8px;"></i>Checkout Extension UX</h4>
+                    <p style="font-size:13px;">Assess the payment customization function and UI Extension within checkout for Shopify Plus compliance, UX friction, and eligibility logic clarity. Recommend copy and visual improvements to reduce selection abandonment.</p>
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card card-warning">
+                    <h4><i class="fa-solid fa-clipboard-list" style="color:#b45309; margin-right:8px;"></i>Clinical Intake Form — Off-Platform Transition</h4>
+                    <p style="font-size:13px;">The survey taking users out of the Shopify checkout flow is a significant drop-off risk. We will assess UX alternatives — including Checkout Extensions that render intake within Shopify — to minimize the "exit feeling" and reduce survey abandonment.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fa-solid fa-envelope-open-text" style="color:var(--primary); margin-right:8px;"></i>Post-Purchase Flow</h4>
+                    <p style="font-size:13px;">Review Order Confirmation page TrueMed placement and email link placement. Assess whether survey links are driving completions and recommend A/B testing strategies for post-purchase conversion optimization.</p>
+                </div>
+                <div class="card card-success">
+                    <h4><i class="fa-solid fa-lightbulb" style="color:#15803d; margin-right:8px;"></i>Focus: Pre-Purchase First</h4>
+                    <p style="font-size:13px;">Per Eric's aligned recommendation: we will prioritize the pre-purchase flow and funnel improvements first, then move to post-purchase optimization in Phase 2 — ensuring fixes deliver immediate business value before expanding scope.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Audit Pillar 1 of 5 · Priority: High</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 11: PILLAR 2 — MERCHANT EXPERIENCE -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Pillar 2 · Merchant Experience</span></div><div class="slide-label">12 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Audit Scope — Pillar 2</div>
+        <h2 class="title-slide">Merchant Experience, Onboarding &amp; Tooling</h2>
+        <div class="grid-2" style="gap:16px; height:calc(100% - 80px);">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card card-accent" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-rocket" style="color:var(--primary); margin-right:8px;"></i>Merchant Onboarding UX</h4>
+                    <p style="font-size:12px;">Review the current installation and configuration steps orchestrated by TrueMed's Sales Engineers. Identify which steps can be automated — particularly product eligibility mapping — to reduce time-to-live and SE dependency per merchant.</p>
+                </div>
+                <div class="card" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-rotate" style="color:var(--primary); margin-right:8px;"></i>Eligibility Sync Automation Review</h4>
+                    <p style="font-size:12px;">TrueMed recently launched a metadata-tag-based eligibility sync with catalog pull (single-time or cron job). We will assess this against Shopify Product API best practices — including Eric's suggestion of <strong>product category-based auto-eligibility</strong> to further reduce manual tagging requirements.</p>
+                </div>
+                <div class="card card-warning" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-boxes-stacked" style="color:#b45309; margin-right:8px;"></i>OMS Integration Audit</h4>
+                    <p style="font-size:12px;">KP identified an OMS plug-in as a priority improvement — ensuring TrueMed orders are reliably synced back to the merchant's Order Management System in real time. We will assess current order pass-back architecture and recommend improvements for reliability and data completeness.</p>
+                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-toolbox" style="color:var(--primary); margin-right:8px;"></i>Self-Serve Marketing Asset Kit</h4>
+                    <p style="font-size:12px;">Visibility decays post-launch because merchants have no standardized materials to re-promote TrueMed. We will specify a merchant-facing asset kit — badge templates, email copy, PDP copy, and seasonal campaign materials — that merchants self-deploy without SE involvement, directly combating the post-launch visibility fade.</p>
+                </div>
+                <div class="card" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-chart-line" style="color:var(--primary); margin-right:8px;"></i>Merchant-Facing Reporting Dashboard</h4>
+                    <p style="font-size:12px;">Merchants currently have zero visibility into TrueMed performance on their store. We will specify a merchant dashboard inside Shopify Admin showing TrueMed usage, conversion rates, and eligible product data — the analytics foundation that builds merchant trust and drives NRR.</p>
+                </div>
+                <div class="card card-success" style="padding:16px 18px;">
+                    <h4 style="font-size:14px;"><i class="fa-solid fa-info-circle" style="color:#15803d; margin-right:8px;"></i>Private App Scope Note</h4>
+                    <p style="font-size:12px;">TrueMed is intentionally private due to eligibility validation and enterprise requirements. All tooling recommendations will be scoped to the current private model first. Future public app architecture will be noted where relevant but not assumed.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Audit Pillar 2 of 5 · Priority: High</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 12: PILLAR 3 — TECHNICAL -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Pillar 3 · Technical Architecture</span></div><div class="slide-label">13 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Audit Scope — Pillar 3</div>
+        <h2 class="title-slide">Technical &amp; Shopify Ecosystem Architecture</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <ul class="check-list" style="font-size:14px;">
+                <li style="margin-bottom:16px;"><strong>Shopify Plus Compliance:</strong> Validation of checkout functions, payment customizations, and UI Extensions against current Shopify Plus API standards. Shopify has deprecated Liquid in checkout — we will confirm all extensions use the current checkout extensibility model.</li>
+                <li style="margin-bottom:16px;"><strong>App Bridge &amp; UI Extension Utilization:</strong> Review how the app surfaces controls within the Shopify Admin. Identify opportunities to use Block Extensions for PDP, and Order Status Page extensions for post-purchase touchpoints.</li>
+                <li><strong>Scalability Against Shopify Plus Volume:</strong> Audit extension performance impact (LCP, FID) under high traffic — relevant given TrueMed's exclusively enterprise-tier merchant base. Performance degradation at checkout is a critical failure mode.</li>
+            </ul>
+            <ul class="check-list" style="font-size:14px;">
+                <li style="margin-bottom:16px;"><strong>Monorepo Integration Security:</strong> TrueMed's app lives inside a monorepo with broader infrastructure. We will recommend a strategy for auditing the API layer that does not require direct code access — using test environments, Partner Dashboard data, and flow documentation instead.</li>
+                <li style="margin-bottom:16px;"><strong>Shopify Pixels (Web Pixels):</strong> Evaluate whether Shopify's native Web Pixels infrastructure is being used to instrument the checkout flow. This is critical for solving the "missing denominator" analytics problem without deploying external tracking scripts.</li>
+                <li><strong>Cart &amp; Product API Eligibility Checks:</strong> As suggested during the call, explore API-level auto-categorization of product eligibility using product categories/tags — reducing manual eligibility mapping and improving real-time accuracy at checkout.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer"><span>Audit Pillar 3 of 5 · Priority: Medium</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 13: PILLAR 4 — DATA & ANALYTICS -->
+<div class="slide dark-slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Pillar 4 · Analytics</span></div><div class="slide-label" style="color:rgba(255,255,255,0.4);">14 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Audit Scope — Pillar 4</div>
+        <h2 class="title-slide" style="color:white;">Data, Analytics &amp; Attribution</h2>
+        <div class="grid-2" style="gap:20px; height:calc(100% - 80px);">
+            <div>
+                <div class="card" style="margin-bottom:16px;">
+                    <h4>The Missing Denominator Problem</h4>
+                    <p style="font-size:13px;">TrueMed tracks PDP opens and payment method selections — but without total site visitor data, these numbers are meaningless for conversion rate calculation. We will architect instrumentation to connect Total Traffic → TrueMed PDP Impression → Checkout Click → Survey Entry → Order Completion as a single funnel.</p>
+                </div>
+                <div class="card">
+                    <h4>Shopify Checkout Scripts &amp; Pixels</h4>
+                    <p style="font-size:13px;">Shopify Liquid checkout has been deprecated. We will implement or specify a custom checkout script / Web Pixel setup for TrueMed's merchants that allows drop-rate tracking at each checkout stage — giving TrueMed proprietary insight into where users exit the TrueMed flow.</p>
+                </div>
+            </div>
+            <div>
+                <div class="card" style="margin-bottom:16px;">
+                    <h4>Heat Maps &amp; Session Recording</h4>
+                    <p style="font-size:13px;">If existing analytics are insufficient for diagnosis, we will recommend deploying session heat mapping on TrueMed-enabled stores (via merchant consent) for a defined sampling window. This gives real behavioral context on why users do not interact with TrueMed badges at PDP level.</p>
+                </div>
+                <div class="card">
+                    <h4>Attribution Modeling for Pre-Purchase Badging</h4>
+                    <p style="font-size:13px;">Once TOF (top-of-funnel) badges are added, TrueMed needs a model to attribute conversions back to badge impressions. We will specify a lightweight attribution framework using Shopify Order Metafields and checkout attribution parameters to connect badge exposure to completed TrueMed transactions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Audit Pillar 4 of 5 · Priority: Medium–High</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 14: PHASED METHODOLOGY -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Process</span></div><div class="slide-label">15 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">How We Work</div>
+        <h2 class="title-slide">Five-Week Phased Diagnostic Approach</h2>
+        <div class="phase-flow" style="margin-bottom:20px;">
+            <div class="phase-item">
+                <div class="phase-week">Week 1</div>
+                <div class="phase-title">Discovery &amp; Access</div>
+                <p style="font-size:12px; color:#64748b; margin-top:4px;">NDA signed. Meet with TrueMed Sales Engineers (Victoria &amp; Lucas). Access test environments, analytics exports, and real-world merchant examples.</p>
+            </div>
+            <div class="phase-item">
+                <div class="phase-week">Week 2</div>
+                <div class="phase-title">Flow &amp; UX Audit</div>
+                <p style="font-size:12px; color:#64748b; margin-top:4px;">Walk all live merchant flows end-to-end. Document current-state funnel. Begin heat map deployment (if needed). Catalog all touchpoints.</p>
+            </div>
+            <div class="phase-item">
+                <div class="phase-week">Week 3</div>
+                <div class="phase-title">Technical Analysis</div>
+                <p style="font-size:12px; color:#64748b; margin-top:4px;">Shopify Plus standards review. Analytics instrumentation audit. Eligibility logic review via API and flow documentation (no monorepo access required).</p>
+            </div>
+            <div class="phase-item">
+                <div class="phase-week">Week 4</div>
+                <div class="phase-title">Synthesis &amp; Draft</div>
+                <p style="font-size:12px; color:#64748b; margin-top:4px;">Cross-reference findings with TrueMed's existing improvement roadmap. Build Impact vs. Effort matrix. Draft Blueprint delivered for TrueMed review.</p>
+            </div>
+            <div class="phase-item" style="border-right:1px solid var(--border);">
+                <div class="phase-week">Week 5</div>
+                <div class="phase-title">Final Delivery</div>
+                <p style="font-size:12px; color:#64748b; margin-top:4px;">Final audit report, roadmap validation, and Instrumentation Blueprint delivered.</p>
+            </div>
+        </div>
+        <div class="card" style="background:#f0f9ff; border-color:#bae6fd; padding:16px 20px;">
+            <p style="font-size:13px;"><i class="fa-solid fa-circle-info" style="color:var(--primary); margin-right:8px;"></i><strong>Suggested Next Session:</strong> Following NDA execution, IT Geeks recommends a follow-up meeting specifically with Victoria and/or Lucas (TrueMed Sales Engineers) to capture implementation-level context that Tyler and KP are not directly involved in day-to-day. This will ensure our audit is grounded in operational reality, not just product strategy.</p>
+        </div>
+    </div>
+    <div class="footer"><span>Engagement Methodology</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 15: INPUTS REQUIRED FROM TRUEMED -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Requirements</span></div><div class="slide-label">16 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">What We Need From TrueMed</div>
+        <h2 class="title-slide">Inputs Required for the Audit</h2>
+        <div class="grid-2" style="gap:20px; height:calc(100% - 80px);">
+            <div>
+                <p style="margin-bottom: 16px; font-size:14px; color:#64748b;">The following inputs allow us to conduct a diagnosis-first audit without requiring direct access to your monorepo or production codebase:</p>
+                <ul class="check-list" style="font-size:14px;">
+                    <li style="margin-bottom:14px;"><strong>Shopify Partner Dashboard Access:</strong> Read-only access to the app configuration and extension settings.</li>
+                    <li style="margin-bottom:14px;"><strong>Test / Demo Merchant Store:</strong> An internal test store or sandbox that demonstrates the full TrueMed flow (PDP badge → Checkout → Intake Form → Confirmation).</li>
+                    <li style="margin-bottom:14px;"><strong>2–3 Real Merchant Store Examples:</strong> URLs to live TrueMed-enabled storefronts at varying levels of integration maturity, for comparative analysis.</li>
+                    <li><strong>Analytics Export:</strong> Available TrueMed event data (PDP opens, payment selections, survey completion rates) — even partial data helps establish the baseline.</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="check-list" style="font-size:14px;">
+                    <li style="margin-bottom:14px;"><strong>TrueMed Merchant Onboarding Documentation:</strong> The step-by-step instructions currently shared with new merchants during implementation.</li>
+                    <li style="margin-bottom:14px;"><strong>Session with Sales Engineers:</strong> 60-minute call with Victoria and/or Lucas to capture implementation-level context and known merchant pain points.</li>
+                    <li style="margin-bottom:14px;"><strong>Existing Roadmap / Stack-Ranked Ideas:</strong> TrueMed's current internal list of improvements (to be shared post-NDA). This allows us to cross-check our independent findings and validate or challenge their prioritization.</li>
+                    <li><strong>UAT / User Feedback Reports:</strong> Any recent merchant or end-user feedback, NPS data, or support tickets that reveal known friction points.</li>
+                </ul>
+                <div class="card card-success" style="margin-top:14px; padding:14px 18px;">
+                    <p style="font-size:13px;"><i class="fa-solid fa-shield-halved" style="color:var(--accent); margin-right:8px;"></i><strong>Code Access Not Required:</strong> Per Eric's direction, code-level review is not a Phase 1 requirement. All Phase 1 audit work can be conducted from flow documentation, test stores, analytics, and stakeholder interviews.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Discovery Requirements</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 16: DELIVERABLES -->
+<div class="slide dark-slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Deliverables</span></div><div class="slide-label" style="color:rgba(255,255,255,0.4);">17 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">What TrueMed Receives</div>
+        <h2 class="title-slide" style="color:white;">The Actionable Blueprint — Four Deliverables</h2>
+        <div class="grid-2" style="gap:18px; height:calc(100% - 80px);">
+            <div class="card">
+                <div class="icon-circle ic-blue" style="margin-bottom:12px;"><i class="fa-solid fa-file-lines"></i></div>
+                <h4>1. Strategic Audit Report</h4>
+                <p style="font-size:13px;">Annotated flow diagrams and funnel maps showing current-state gaps. Side-by-side comparison of TrueMed's existing approach vs. Shopify best practices. Findings from stakeholder interviews with TrueMed Sales Engineers.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-amber" style="margin-bottom:12px;"><i class="fa-solid fa-table-columns"></i></div>
+                <h4>2. Prioritized Impact/Effort Matrix</h4>
+                <p style="font-size:13px;">A scored, stack-ranked list of every recommended improvement — segmented by Discoverability, Penetration Rate, Merchant Retention, and Technical Hygiene. Cross-referenced against TrueMed's own internal roadmap to validate or re-sequence priorities.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-green" style="margin-bottom:12px;"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h4>3. Roadmap Validation &amp; Build/Buy/Wait Assessment</h4>
+                <p style="font-size:13px;">For each priority item: a clear Build (in-house), Buy (third-party), or Wait recommendation with justification. Includes a sequenced 3-month implementation roadmap designed for a team with limited dedicated Shopify app bandwidth.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle" style="background:#ede9fe; color:#7c3aed; margin-bottom:12px;"><i class="fa-solid fa-broadcast-tower"></i></div>
+                <h4>4. Instrumentation Blueprint</h4>
+                <p style="font-size:13px;">Full-funnel tracking specification using Shopify Web Pixels, checkout scripts, and attribution parameters. Solves the "missing denominator" problem and gives TrueMed the analytical foundation to measure improvement over time and prove ROI to merchants.</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Engagement Deliverables</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 17: TIMELINE & MILESTONES -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Timeline</span></div><div class="slide-label">18 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Schedule</div>
+        <h2 class="title-slide">Project Timeline &amp; Milestones</h2>
+        <table class="table-custom" style="margin-top:10px;">
+            <thead>
+                <tr>
+                    <th>Milestone</th>
+                    <th>Timing</th>
+                    <th>Description</th>
+                    <th>TrueMed Action Required</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>M0: NDA &amp; Kickoff</strong></td>
+                    <td><span class="tag tag-blue">Week 0</span></td>
+                    <td>Mutual NDA executed. Calendar invite sent by IT Geeks. Internal planning begins.</td>
+                    <td>Sign NDA. Schedule SE session with Victoria &amp; Lucas.</td>
+                </tr>
+                <tr>
+                    <td><strong>M1: Discovery Complete</strong></td>
+                    <td><span class="tag tag-blue">Week 1</span></td>
+                    <td>All inputs received. Test stores, analytics data, and onboarding docs in hand. SE session completed.</td>
+                    <td>Provide access to test environment and analytics. Attend SE session.</td>
+                </tr>
+                <tr>
+                    <td><strong>M2: Draft Blueprint Delivered</strong></td>
+                    <td><span class="tag tag-amber">Week 4</span></td>
+                    <td>Draft Audit Report and Impact/Effort Matrix shared. TrueMed reviews and provides feedback within 5 business days.</td>
+                    <td>Review draft. Provide roadmap to cross-check. Feedback to IT Geeks.</td>
+                </tr>
+                <tr>
+                    <td><strong>M3: Final Delivery &amp; Readout</strong></td>
+                    <td><span class="tag tag-green">Week 5</span></td>
+                    <td>Final Blueprint, Roadmap Validation, and Instrumentation Spec delivered. Presentation readout to Tyler, KP, and team.</td>
+                    <td>Attend final readout. Greenlight implementation phase if desired.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="footer"><span>Project Timeline · Subject to NDA Execution Date</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 18: FINANCIAL SCOPE -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Investment</span></div><div class="slide-label">19 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Financial Scope</div>
+        <h2 class="title-slide">Engagement Investment</h2>
+        <div class="grid-2" style="gap:28px; height:calc(100% - 80px);">
+            <div>
+                <div class="card" style="background: var(--secondary); color:white; padding:32px; margin-bottom:20px;">
+                    <div style="font-size:13px; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.5); margin-bottom:8px;">Total Fixed Fee</div>
+                    <div style="font-family:'Poppins'; font-weight:800; font-size:48px; color:var(--primary);">$12,000</div>
+                    <div style="font-size:13px; color:rgba(255,255,255,0.6); margin-top:4px;">Strategic Audit — Fixed Price · No Implementation Hours Included</div>
+                </div>
+                <table class="table-custom" style="font-size:14px;">
+                    <thead><tr><th>Payment Schedule</th><th>Amount</th><th>Trigger</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Deposit (M1)</strong></td><td>$6,000</td><td>Upon NDA execution &amp; project kickoff</td></tr>
+                        <tr><td><strong>Draft Review (M2)</strong></td><td>$3,000</td><td>Draft Blueprint delivery — Week 4</td></tr>
+                        <tr><td><strong>Final Delivery (M3)</strong></td><td>$3,000</td><td>Final readout &amp; all deliverables — Week 5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card card-success">
+                    <h4><i class="fa-solid fa-circle-check" style="color:var(--accent); margin-right:8px;"></i>What's Included</h4>
+                    <ul class="check-list" style="font-size:13px; margin-top:8px;">
+                        <li>Full 5-pillar Shopify App strategic audit</li>
+                        <li>All four deliverables (Report, Matrix, Roadmap, Blueprint)</li>
+                        <li>Stakeholder sessions including Sales Engineer interviews</li>
+                        <li>Final readout presentation with Tyler &amp; KP</li>
+                        <li>Complete IP transfer upon final payment</li>
+                    </ul>
+                </div>
+                <div class="card card-warning">
+                    <h4><i class="fa-solid fa-circle-minus" style="color:#b45309; margin-right:8px;"></i>What's Not Included</h4>
+                    <p style="font-size:13px;">Implementation hours are <strong>not included</strong> in this scope. Should TrueMed wish to engage IT Geeks for development of recommended improvements, a separate Statement of Work will be proposed. The audit deliverables are designed to be implementable by TrueMed's in-house team or any qualified Shopify contractor.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Financial Terms · Confidential</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 19: KEYS TO SUCCESS -->
+<div class="slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Partnership</span></div><div class="slide-label">20 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Shared Responsibilities</div>
+        <h2 class="title-slide">Keys to Project Success</h2>
+        <div class="grid-2" style="gap:20px; height:calc(100% - 80px);">
+            <div>
+                <p style="margin-bottom:16px; font-size:14px; color:#64748b;">Based on our discovery call, we have a clear picture of what TrueMed needs to contribute for this engagement to deliver maximum value:</p>
+                <ul class="check-list" style="font-size:14px;">
+                    <li style="margin-bottom:14px;"><strong>Sales Engineer Access:</strong> Open, substantive sessions with Victoria and/or Lucas — the people closest to the implementation metal. Their context on merchant pain points is irreplaceable.</li>
+                    <li style="margin-bottom:14px;"><strong>Real Merchant Store Access:</strong> Both a test/internal environment and 2–3 live merchant storefront URLs for independent flow testing.</li>
+                    <li style="margin-bottom:14px;"><strong>Analytics &amp; Feedback Data:</strong> Whatever is available — even partial event data, UAT reports, or support ticket themes help anchor findings in reality.</li>
+                    <li><strong>Timely Feedback on Draft:</strong> A 5-business-day turnaround on the draft Blueprint ensures we can finalize and deliver on schedule.</li>
+                </ul>
+            </div>
+            <div>
+                <p style="margin-bottom:16px; font-size:14px; color:#64748b;">What IT Geeks commits to in return:</p>
+                <ul class="check-list" style="font-size:14px;">
+                    <li style="margin-bottom:14px;"><strong>Independent Perspective:</strong> Our audit is conducted without bias toward any existing roadmap. We will tell you what we find — including where we agree with your team's assumptions and where we challenge them.</li>
+                    <li style="margin-bottom:14px;"><strong>Shopify-Native Solutions:</strong> Every recommendation will be grounded in Shopify Plus best practices — not generic e-commerce advice. We understand the specific constraints and capabilities of the ecosystem TrueMed operates in.</li>
+                    <li style="margin-bottom:14px;"><strong>Prescriptive Marching Orders:</strong> Not "you could lower your P99 with this tweak." Actionable product recommendations that KP and the team can take forward regardless of who implements them.</li>
+                    <li><strong>Confidentiality:</strong> Full mutual NDA in place before any sensitive materials are shared. IP transfers in full upon final payment.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><span>Partnership Terms</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 20: WHY IT-GEEKS -->
+<div class="slide dark-slide">
+    <div class="accent-bar"></div>
+    <div class="header"><div class="logo">IT Geeks <span>Value Proposition</span></div><div class="slide-label" style="color:rgba(255,255,255,0.4);">21 / 22</div></div>
+    <div class="content">
+        <div class="subtitle">Why Choose IT Geeks</div>
+        <h2 class="title-slide" style="color:white;">The IT Geeks Difference for TrueMed</h2>
+        <div class="grid-3" style="height:calc(100% - 130px);">
+            <div class="card">
+                <div class="icon-circle ic-blue" style="margin-bottom:12px;"><i class="fa-solid fa-code-branch"></i></div>
+                <h4>Deep Shopify Plus Domain Expertise</h4>
+                <p style="font-size:13px;">We are not a generalist agency that "also does Shopify." Every day, we work exclusively inside the Shopify ecosystem — payment customizations, checkout functions, UI Extensions, Shopify Pixels, and Metafields. This is not unfamiliar territory.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-green" style="margin-bottom:12px;"><i class="fa-solid fa-users-gear"></i></div>
+                <h4>250+ Specialists Ready for Implementation</h4>
+                <p style="font-size:13px;">The audit findings can transition directly into a development engagement with IT Geeks. If TrueMed's in-house team or current contractors are not the right fit for specific recommendations, our team can execute — without another vendor onboarding cycle.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle ic-amber" style="margin-bottom:12px;"><i class="fa-solid fa-stethoscope"></i></div>
+                <h4>Diagnostic-First, Not Ticket-First</h4>
+                <p style="font-size:13px;">We solve business problems, not dev tickets. Our output gives Tyler and KP's team exactly what to build next and in what order — so every sprint contributes directly to discoverability, penetration rate, or merchant NRR.</p>
+            </div>
+        </div>
+  
+    </div>
+    <div class="footer"><span>Value Proposition</span><span>Confidential</span></div>
+</div>
+
+<!-- SLIDE 21: NEXT STEPS & THANK YOU -->
+<div class="slide cover" style="justify-content:space-between;">
+    <div class="cover-grid"></div>
+    <div style="position:relative; z-index:2; padding-top:20px;">
+        <div class="subtitle" style="color:rgba(0,163,224,0.9);">Agreed Next Steps</div>
+        <h2 style="font-family:'Poppins'; font-size:34px; font-weight:800; color:white; margin: 12px 0 24px;">From Here to Kickoff</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; max-width:900px;">
+            <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:18px 22px;">
+                <div style="color:var(--primary); font-family:'Poppins'; font-weight:700; font-size:13px; margin-bottom:6px;">STEP 1 · Immediate</div>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6;">IT Geeks sends Mutual NDA to Tyler &amp; KP for execution.</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:18px 22px;">
+                <div style="color:var(--primary); font-family:'Poppins'; font-weight:700; font-size:13px; margin-bottom:6px;">STEP 2 · Post-NDA</div>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6;">TrueMed team shares: test store access, available analytics, and onboarding documentation. TrueMed roadmap to be shared for cross-reference.</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:18px 22px;">
+                <div style="color:var(--accent); font-family:'Poppins'; font-weight:700; font-size:13px; margin-bottom:6px;">STEP 3 · Week 1</div>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6;">Follow-up meeting scheduled with TrueMed Sales Engineers (Victoria &amp; Lucas). Tyler &amp; KP can attend. This is the primary discovery input session.</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:18px 22px;">
+                <div style="color:var(--accent2); font-family:'Poppins'; font-weight:700; font-size:13px; margin-bottom:6px;">STEP 4 · Ongoing</div>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6;">IT Geeks discusses engagement structure internally and confirms scope details. Deposit invoice issued upon mutual sign-off.</p>
+            </div>
+        </div>
+    </div>
+    <div style="position:relative; z-index:2; border-top:1px solid rgba(255,255,255,0.12); padding-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+                <div style="font-family:'Poppins'; font-weight:800; font-size:28px; color:white;">Thank you, TrueMed.</div>
+                <p style="color:rgba(255,255,255,0.55); font-size:14px; margin-top:6px;">Let's build the future of wellness payments together.</p>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-family:'Poppins'; font-weight:700; font-size:18px; color:var(--primary);">IT Geeks</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase;">Shopify Platinum Partner</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:4px;">Head of Product</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
